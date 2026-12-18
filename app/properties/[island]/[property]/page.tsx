@@ -177,6 +177,28 @@ export default async function Page({ params }: { params: Params }) {
         </>
       )}
 
+      {(p.favorite || p.tourReason) && (
+        <section id="tour" className="bg-sand">
+          <div className="wrap section flex flex-wrap items-start justify-between gap-[clamp(28px,5vw,72px)]">
+            <div className="min-w-0 flex-[1_1_420px]">
+              {p.favorite && <div className="label mb-3 inline-block border border-gold px-3 py-1.5 text-ocean">James’s Favorite</div>}
+              <div className="eyebrow">A private tour</div>
+              <div className="rule" />
+              <h2 className="display">Walk it with Jim</h2>
+              {p.tourReason && <p className="mt-5 max-w-[640px] whitespace-pre-line text-[18px] leading-relaxed">{p.tourReason}</p>}
+            </div>
+            <div className="min-w-0 flex-[1_1_300px]">
+              <ul className="mb-6 text-[16px] leading-relaxed">
+                <li className="border-t border-ocean/25 py-3">See the home and the water with someone who knows the island</li>
+                <li className="border-t border-ocean/25 py-3">Ask about the dock, the boating and the costs of ownership on the spot</li>
+                <li className="border-y border-ocean/25 py-3">No obligation, at a time that suits you</li>
+              </ul>
+              <a href="#inquire" className="btn btn-ocean">Request a private tour</a>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Explore the details */}
       <nav aria-label="Explore the details" className="sticky top-[88px] z-30 border-b border-sand bg-paper">
         <div className="wrap flex gap-7 overflow-x-auto">

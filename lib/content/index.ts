@@ -109,6 +109,8 @@ function toProperty(
     features: str(f["Features"]).split("\n").map((s) => s.trim()).filter(Boolean).slice(0, 6),
     keyFacts,
     perspective: f["Perspective Approved"] === true ? str(f["James's Perspective"]) : "",
+    favorite: f["James's Favorite"] === true,
+    tourReason: str(f["Why Tour With James"]),
     listingAttribution: brokerage
       ? `Listing courtesy of ${agent ? `${agent}, ` : ""}${brokerage}.${mls ? ` MLS #${mls}.` : ""} Information is deemed reliable but is not guaranteed.`
       : "",
