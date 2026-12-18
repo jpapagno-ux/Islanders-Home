@@ -10,6 +10,9 @@ export function PropertyCard({ property }: { property: Property }) {
     <Link href={propertyHref(property)} className="zoom group block text-ink no-underline">
       <div className="relative aspect-[4/3] overflow-hidden bg-seaglass">
         <CldImg photo={photo} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" />
+        {property.favorite && (
+          <span className="label absolute left-3 top-3 bg-paper/95 px-3 py-1.5 text-ocean">James’s Favorite</span>
+        )}
       </div>
       <div className="pt-4">
         <div className="font-serif text-[24px] leading-tight text-ocean">{property.address}</div>

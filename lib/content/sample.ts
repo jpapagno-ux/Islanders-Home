@@ -49,6 +49,10 @@ export interface Property {
   features: string[];
   keyFacts: string[];
   perspective: string;
+  /** True when James has marked the home as one of his favorites. */
+  favorite: boolean;
+  /** James's own words on what a buyer only learns by walking the home with him. */
+  tourReason: string;
   listingAttribution: string;
   sample: boolean;
   /** Residence | New Construction | New Development | Vacant Lot */
@@ -123,6 +127,9 @@ export const SAMPLE_PROPERTIES: Property[] = [
     keyFacts: ["MLS 621652", "3 bedrooms", "3.5 bathrooms", "2,096 sq ft", "0.39 acres", "Built 2018 (renovated)"],
     perspective:
       "What makes this property special isn’t just the renovation or the 270 feet of open water. It’s the way it brings people together: days on the boat, evenings by the pool, and sunsets that never get old. This is the kind of home that becomes part of your family story.",
+    favorite: true,
+    tourReason:
+      "Sample text. For each favorite, James writes what you only learn in person: how the light moves through the house, the depth at the dock, the run to open water, and what the photographs leave out.",
     listingAttribution:
       "Photographs and listing information shown with permission through IDX and the Florida Keys MLS. Listing courtesy of Lisa Ferringo, Coldwell Banker Schmitt Real Estate Co. MLS #621652. Information is deemed reliable but is not guaranteed.",
     sample: true,
