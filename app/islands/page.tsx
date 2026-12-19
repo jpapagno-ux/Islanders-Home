@@ -18,10 +18,11 @@ export default async function Page() {
   return (
     <main>
       <PageContextScript page_type="island_index" journey="buyer" />
-      <section className="relative flex min-h-[clamp(380px,52vh,560px)] items-end bg-ocean">
+      <section className="relative aspect-[4/3] max-h-[70vh] w-full bg-sand sm:aspect-[21/9]">
         <Image src={islandsImg} alt="Aerial of a small wooded island in clear shallow water" fill priority sizes="100vw" className="object-cover" />
-        <div aria-hidden className="absolute inset-0 bg-[rgba(20,56,66,0.55)]" />
-        <div className="wrap relative w-full pb-12 text-paper">
+      </section>
+      <section className="bg-ocean">
+        <div className="wrap w-full pb-12 pt-[clamp(28px,4vw,48px)] text-paper">
           <h1 className="font-serif text-[clamp(44px,7vw,92px)] leading-none">
             Each Island
             <br />

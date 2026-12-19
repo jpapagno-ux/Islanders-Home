@@ -52,10 +52,11 @@ export default async function Page() {
       <PageContextScript page_type="home" journey="brand" />
 
       {/* 1–4 Hero, headline, subheading, search */}
-      <section className="relative flex min-h-[clamp(560px,82vh,820px)] flex-col justify-end bg-ocean">
+      <section className="relative aspect-[4/5] max-h-[78vh] w-full bg-sand sm:aspect-[16/9]">
         <CldImg photo={SITE_PHOTOS.homeHero} priority />
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[rgba(20,56,66,0.88)] via-[rgba(20,56,66,0.5)] to-[rgba(20,56,66,0.12)]" />
-        <div className="wrap relative w-full pb-[clamp(36px,6vw,72px)] pt-16">
+      </section>
+      <section className="bg-ocean">
+        <div className="wrap w-full pb-[clamp(36px,6vw,72px)] pt-[clamp(28px,4vw,48px)]">
           <h1 className="font-serif text-[clamp(46px,8vw,104px)] leading-[0.98] text-paper">
             Exceptional
             <br />
@@ -127,10 +128,11 @@ export default async function Page() {
       </section>
 
       {/* More than homes band */}
-      <section className="relative flex min-h-[clamp(320px,44vw,520px)] items-center bg-ocean">
+      <section className="relative aspect-[4/3] max-h-[70vh] w-full bg-sand sm:aspect-[21/9]">
         <CldImg photo={SITE_PHOTOS.band} />
-        <div aria-hidden className="absolute inset-0 bg-[rgba(20,56,66,0.5)]" />
-        <div className="wrap relative flex w-full flex-wrap items-end justify-between gap-6">
+      </section>
+      <section className="bg-ocean">
+        <div className="wrap flex w-full flex-wrap items-end justify-between gap-6 py-[clamp(32px,5vw,64px)]">
           <h2 className="font-serif text-[clamp(36px,5.4vw,72px)] leading-[1.02] text-paper">
             More than homes.
             <br />

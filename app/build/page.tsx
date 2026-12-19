@@ -24,10 +24,11 @@ export default function Page() {
   return (
     <main>
       <PageContextScript page_type="build" journey="build" />
-      <section className="relative flex min-h-[clamp(420px,60vh,640px)] items-end bg-ocean">
+      <section className="relative aspect-[4/3] max-h-[70vh] w-full bg-sand sm:aspect-[21/9]">
         <CldImg photo={SITE_PHOTOS.band} priority />
-        <div aria-hidden className="absolute inset-0 bg-[rgba(20,56,66,0.6)]" />
-        <div className="wrap relative w-full pb-12 text-paper">
+      </section>
+      <section className="bg-ocean">
+        <div className="wrap w-full pb-12 pt-[clamp(28px,4vw,48px)] text-paper">
           <div className="label mb-3 tracking-[0.26em]">Lots · New construction · New developments</div>
           <h1 className="font-serif text-[clamp(44px,7vw,92px)] leading-none">
             Build Your Island

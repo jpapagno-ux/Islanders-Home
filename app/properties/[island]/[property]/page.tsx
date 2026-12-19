@@ -323,10 +323,11 @@ export default async function Page({ params }: { params: Params }) {
       </section>
 
       {/* Brand band */}
-      <section className="relative flex min-h-[220px] items-center bg-ocean">
+      <section className="relative aspect-[4/3] max-h-[60vh] w-full bg-sand sm:aspect-[21/9]">
         <CldImg photo={band} alt="" />
-        <div aria-hidden className="absolute inset-0 bg-[rgba(20,56,66,0.62)]" />
-        <div className="wrap relative flex w-full flex-wrap items-center justify-between gap-6 py-12">
+      </section>
+      <section className="bg-ocean">
+        <div className="wrap flex w-full flex-wrap items-center justify-between gap-6 py-12">
           <p className="font-serif text-[clamp(30px,4vw,52px)] leading-tight text-paper">Island Living, Intelligent Decisions.</p>
           <Link href="/properties" className="btn btn-paper">
             Explore more Keys properties →
