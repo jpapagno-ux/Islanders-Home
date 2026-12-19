@@ -6,6 +6,7 @@ import { PageContextScript } from "@/components/PageContextScript";
 import { Estimator } from "@/components/site/Estimator";
 import { CldImg } from "@/components/site/CldImg";
 import { Gallery } from "@/components/site/Gallery";
+import { HeroSlider } from "@/components/site/HeroSlider";
 import { getProperties, getProperty, pickPhoto } from "@/lib/content";
 import { ReservedCard } from "@/components/site/PropertyCard";
 import { SAMPLE_NOTICE, SITE } from "@/lib/content/sample";
@@ -47,6 +48,10 @@ export default async function Page({ params }: { params: Params }) {
 
   const used = new Set<string>();
   const hero = pickPhoto(p.photos, used, []);
+  // Four hero frames: the lead photograph, then water, outdoor living and interior.
+  const heroFrames = [hero, pickPhoto(p.photos, used, ["Waterfront"]), pickPhoto(p.photos, used, ["Pool", "Exterior"]), pickPhoto(p.photos, used, ["Interior"])].filter(
+    (ph, n, all) => all.findIndex((x) => x.publicId === ph.publicId) === n,
+  );
   const trioA = pickPhoto(p.photos, used, ["Pool", "Exterior"]);
   const trioB = pickPhoto(p.photos, used, ["Waterfront"]);
   const trioC = pickPhoto(p.photos, used, ["Interior"]);
@@ -62,11 +67,10 @@ export default async function Page({ params }: { params: Params }) {
       <PageContextScript page_type="property" journey="buyer" property_id={p.id} island_id={p.island} />
       <ListingJsonLd property={p} hero={hero} />
 
-      {/* Hero */}
-      <section className="relative flex min-h-[clamp(560px,80vh,800px)] flex-col justify-end bg-ocean">
-        <CldImg photo={hero} priority />
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[rgba(20,56,66,0.9)] via-[rgba(20,56,66,0.6)] to-[rgba(20,56,66,0.15)]" />
-        <div className="wrap relative w-full pb-[clamp(40px,6vw,72px)] pt-16 text-paper">
+      {/* Hero: photographs shown clean, no colour wash; the title sits on its own band below */}
+      <HeroSlider photos={heroFrames} label={`Photographs of ${p.address}`} />
+      <section className="bg-ocean">
+        <div className="wrap w-full pb-[clamp(36px,5vw,64px)] pt-[clamp(28px,4vw,48px)] text-paper">
           <nav aria-label="Breadcrumb" className="mb-5 text-[12px] tracking-[0.08em]">
             <Link href="/" className="text-paper">Home</Link> › <Link href="/properties" className="text-paper">Properties</Link> ›{" "}
             <Link href={`/islands/${p.island}`} className="text-paper">{p.islandName}</Link> › {p.address}
@@ -74,7 +78,7 @@ export default async function Page({ params }: { params: Params }) {
           <div className="label mb-3 tracking-[0.26em]">
             {p.islandName} · {p.region}
           </div>
-          <h1 className="font-serif text-[clamp(44px,7vw,92px)] leading-none">{p.address}</h1>
+          <h1 className="font-serif text-[clamp(40px,6vw,80px)] leading-none">{p.address}</h1>
           <p className="mb-8 mt-5 max-w-[560px] font-serif text-[clamp(22px,2.6vw,32px)] leading-[1.2]">{p.headline}</p>
           <div className="flex flex-wrap gap-3">
             <a href="#inquire" className="btn btn-paper">

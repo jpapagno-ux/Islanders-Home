@@ -10,3 +10,15 @@ const WIDTHS = [480, 768, 1024, 1600, 2400];
 export function cldSrcSet(publicId: string) {
   return WIDTHS.map((w) => `${cld(publicId, w)} ${w}w`).join(", ");
 }
+
+/**
+ * Cropped delivery for hero frames. `g_auto` lets Cloudinary choose the focal point,
+ * so the subject of the photograph stays in frame at every screen shape.
+ */
+export function cldFill(publicId: string, width: number, aspect: string) {
+  return `https://res.cloudinary.com/${CLOUD}/image/upload/f_auto,q_auto,c_fill,g_auto,ar_${aspect},w_${width}/${publicId}`;
+}
+
+export function cldFillSrcSet(publicId: string, aspect: string, widths: number[]) {
+  return widths.map((w) => `${cldFill(publicId, w, aspect)} ${w}w`).join(", ");
+}
